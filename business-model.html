@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadgram — Business Model Guide</title>
+<style>
+  :root {
+    --blue:#2563eb; --blue-light:#dbeafe; --blue-mid:#93c5fd;
+    --green:#16a34a; --green-light:#dcfce7;
+    --red:#dc2626; --red-light:#fee2e2;
+    --amber:#d97706; --amber-light:#fef3c7;
+    --purple:#7c3aed; --purple-light:#ede9fe;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+
+  /* ── NAV ── */
+  nav{background:var(--ink);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .nav-logo{color:#fff;font-size:18px;font-weight:800;letter-spacing:.5px}
+  .nav-logo span{color:var(--blue-mid)}
+  .lang-toggle{display:flex;gap:6px}
+  .lang-toggle button{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:.15s}
+  .lang-toggle button.on{background:var(--blue);border-color:var(--blue)}
+
+  /* ── HERO ── */
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);padding:64px 28px 72px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .hero-badge{display:inline-block;background:rgba(37,99,235,.35);border:1px solid rgba(147,197,253,.4);color:var(--blue-mid);font-size:12px;font-weight:700;letter-spacing:1px;padding:5px 14px;border-radius:20px;margin-bottom:20px;text-transform:uppercase}
+  .hero h1{color:#fff;font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.15;margin-bottom:16px}
+  .hero h1 em{color:var(--blue-mid);font-style:normal}
+  .hero p{color:rgba(255,255,255,.7);font-size:18px;max-width:560px;margin:0 auto}
+
+  /* ── SECTION ── */
+  .section{padding:60px 28px;max-width:1080px;margin:0 auto}
+  .section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);margin-bottom:8px}
+  .section-title{font-size:clamp(22px,3vw,32px);font-weight:800;margin-bottom:8px}
+  .section-sub{color:var(--muted);font-size:16px;max-width:600px;margin-bottom:40px}
+
+  /* ── MODEL CARDS ── */
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.models{grid-template-columns:1fr}}
+  .model-card{background:var(--white);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.07);border:2px solid transparent;transition:.2s}
+  .model-card.recommended{border-color:var(--blue)}
+  .model-header{padding:28px 28px 20px;position:relative}
+  .model-header .badge{position:absolute;top:20px;right:20px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+  .model-header .badge.warn{background:var(--amber)}
+  .model-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:16px}
+  .model-card.saas .model-icon{background:var(--blue-light)}
+  .model-card.onetime .model-icon{background:var(--amber-light)}
+  .model-header h2{font-size:22px;font-weight:800;margin-bottom:4px}
+  .model-header p{color:var(--muted);font-size:14px}
+  .model-body{padding:0 28px 28px}
+  .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+  @media(max-width:480px){.pros-cons{grid-template-columns:1fr}}
+  .pc-block{background:var(--bg);border-radius:12px;padding:14px}
+  .pc-block .pc-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+  .pc-block.pros .pc-title{color:var(--green)}
+  .pc-block.cons .pc-title{color:var(--red)}
+  .pc-block li{list-style:none;font-size:13px;padding:4px 0 4px 20px;position:relative;color:var(--ink)}
+  .pc-block.pros li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+  .pc-block.cons li::before{content:'✗';position:absolute;left:0;color:var(--red);font-weight:700}
+  .verdict{border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600}
+  .verdict.good{background:var(--green-light);color:#15803d}
+  .verdict.bad{background:var(--red-light);color:#b91c1c}
+
+  /* ── ILLUSTRATION ── */
+  .illustration-strip{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 28px;overflow:hidden}
+  .ill-inner{max-width:1080px;margin:0 auto}
+  .ill-title{text-align:center;font-size:22px;font-weight:800;margin-bottom:36px}
+  .flow-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:start}
+  @media(max-width:700px){.flow-compare{grid-template-columns:1fr;gap:32px}}
+  .flow-side{display:flex;flex-direction:column;gap:0}
+  .flow-side h3{font-size:15px;font-weight:800;margin-bottom:20px;padding:10px 16px;border-radius:10px;text-align:center}
+  .flow-side.saas h3{background:var(--blue-light);color:var(--blue)}
+  .flow-side.onetime h3{background:var(--amber-light);color:var(--amber)}
+  .flow-step{display:flex;align-items:flex-start;gap:10px;padding:10px 0;position:relative}
+  .flow-step:not(:last-child)::after{content:'';position:absolute;left:15px;top:38px;bottom:-2px;width:2px;background:var(--line)}
+  .flow-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+  .saas .flow-num{background:var(--blue-light);color:var(--blue)}
+  .onetime .flow-num{background:var(--amber-light);color:var(--amber)}
+  .flow-text strong{display:block;font-size:14px;font-weight:700}
+  .flow-text span{font-size:12px;color:var(--muted)}
+  .flow-divider{width:1px;background:var(--line);margin:48px 24px 0}
+  @media(max-width:700px){.flow-divider{display:none}}
+
+  /* ── MATH SECTION ── */
+  .math-section{padding:60px 28px;max-width:1080px;margin:0 auto}
+  .math-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:700px){.math-cards{grid-template-columns:1fr}}
+  .math-card{background:var(--white);border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);text-align:center}
+  .math-card .math-num{font-size:36px;font-weight:800;margin-bottom:4px}
+  .math-card .math-label{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .math-card .math-detail{font-size:12px;color:var(--muted);background:var(--bg);padding:8px 10px;border-radius:8px;line-height:1.5}
+  .math-card.blue .math-num{color:var(--blue)}
+  .math-card.green .math-num{color:var(--green)}
+  .math-card.red .math-num{color:var(--red)}
+  .math-card.purple .math-num{color:var(--purple)}
+  .math-arrow{display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted);padding:10px 0}
+
+  /* ── PRICING ── */
+  .pricing-section{background:var(--ink);padding:60px 28px}
+  .pricing-inner{max-width:1080px;margin:0 auto}
+  .pricing-inner .section-label{color:var(--blue-mid)}
+  .pricing-inner .section-title{color:#fff}
+  .pricing-inner .section-sub{color:rgba(255,255,255,.6)}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:720px){.tiers{grid-template-columns:1fr}}
+  .tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px;position:relative;transition:.2s}
+  .tier.highlight{background:var(--blue);border-color:var(--blue);transform:scale(1.03)}
+  .tier-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#fff;color:var(--blue);font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+  .tier-name{color:rgba(255,255,255,.7);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .tier-price{color:#fff;font-size:36px;font-weight:800;margin-bottom:4px}
+  .tier-price sup{font-size:18px;font-weight:700}
+  .tier-price span{font-size:14px;font-weight:400;color:rgba(255,255,255,.6)}
+  .tier-desc{color:rgba(255,255,255,.6);font-size:13px;margin-bottom:20px;min-height:36px}
+  .tier-features{list-style:none}
+  .tier-features li{font-size:13px;color:rgba(255,255,255,.8);padding:6px 0 6px 22px;position:relative;border-bottom:1px solid rgba(255,255,255,.08)}
+  .tier-features li:last-child{border-bottom:none}
+  .tier-features li::before{content:'✓';position:absolute;left:0;color:#86efac;font-weight:700}
+  .tier.highlight .tier-features li::before{color:#bfdbfe}
+
+  /* ── DECISION ── */
+  .decision-section{padding:60px 28px;max-width:1080px;margin:0 auto}
+  .decision-box{background:var(--white);border-radius:20px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,.07);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+  @media(max-width:640px){.decision-box{grid-template-columns:1fr}}
+  .decision-left .big-q{font-size:32px;margin-bottom:12px}
+  .decision-left h2{font-size:24px;font-weight:800;margin-bottom:10px}
+  .decision-left p{color:var(--muted);font-size:15px}
+  .decision-right{}
+  .answer-block{background:var(--blue-light);border-left:4px solid var(--blue);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+  .answer-block .a-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:6px}
+  .answer-block p{font-size:14px;color:var(--ink);font-weight:500}
+  .warning-block{background:var(--amber-light);border-left:4px solid var(--amber);border-radius:12px;padding:18px 20px}
+  .warning-block .a-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--amber);margin-bottom:6px}
+  .warning-block p{font-size:14px;color:var(--ink);font-weight:500}
+
+  /* ── COMPARISON TABLE ── */
+  .table-section{padding:0 28px 60px;max-width:1080px;margin:0 auto}
+  .comp-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .comp-table th{padding:16px 18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;background:var(--bg);color:var(--muted)}
+  .comp-table th:first-child{text-align:left}
+  .comp-table th:not(:first-child){text-align:center;width:160px}
+  .comp-table td{padding:14px 18px;border-top:1px solid var(--line);font-size:14px}
+  .comp-table td:first-child{font-weight:600}
+  .comp-table td:not(:first-child){text-align:center}
+  .comp-table tr:hover td{background:#fafbfd}
+  .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .tag.g{background:var(--green-light);color:var(--green)}
+  .tag.r{background:var(--red-light);color:var(--red)}
+  .tag.a{background:var(--amber-light);color:var(--amber)}
+  .tag.b{background:var(--blue-light);color:var(--blue)}
+
+  /* ── FOOTER ── */
+  footer{background:var(--ink);padding:28px;text-align:center;color:rgba(255,255,255,.4);font-size:13px}
+  footer strong{color:var(--blue-mid)}
+
+  /* LANG */
+  [data-uz]{display:none}
+  body.uz [data-ru]{display:none}
+  body.uz [data-uz]{display:inline}
+  body.uz [data-uz-block]{display:block}
+  [data-uz-block]{display:none}
+  body.uz [data-ru-block]{display:none}
+
+  /* ANIMATE */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .model-card,.tier,.math-card{animation:fadeUp .4s both}
+  .model-card:nth-child(2){animation-delay:.1s}
+  .tier:nth-child(2){animation-delay:.1s}
+  .tier:nth-child(3){animation-delay:.2s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LEAD<span>GRAM</span></div>
+  <div class="lang-toggle">
+    <button id="bru" class="on" onclick="setLang('ru')">RU</button>
+    <button id="buz" onclick="setLang('uz')">UZ</button>
+    <button id="ben" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span data-ru>Стратегия монетизации</span>
+    <span data-uz>Monetizatsiya strategiyasi</span>
+    <span data-en>Monetization Strategy</span>
+  </div>
+  <h1>
+    <span data-ru>Как продавать<br><em>Leadgram</em> бизнесам?</span>
+    <span data-uz>Leadgram'ni bizneslarga<br><em>qanday sotish kerak?</em></span>
+    <span data-en>How to sell<br><em>Leadgram</em> to businesses?</span>
+  </h1>
+  <p>
+    <span data-ru>Два пути — одна платформа. Разбираем каждую модель честно: деньги, риски и что реально работает.</span>
+    <span data-uz>Ikki yo'l — bitta platforma. Har bir modelni halol tahlil qilamiz: pul, xavflar va nima ishlaydi.</span>
+    <span data-en>Two paths — one platform. We break down each model honestly: money, risks, and what actually works.</span>
+  </p>
+</div>
+
+<!-- MODEL CARDS -->
+<div class="section">
+  <div class="section-label">
+    <span data-ru>Две бизнес-модели</span>
+    <span data-uz>Ikki biznes model</span>
+    <span data-en>Two Business Models</span>
+  </div>
+  <div class="section-title">
+    <span data-ru>Выбор стратегии</span>
+    <span data-uz>Strategiyani tanlash</span>
+    <span data-en>Choosing a Strategy</span>
+  </div>
+  <p class="section-sub">
+    <span data-ru>Посмотрите на плюсы и минусы каждой модели — прежде чем принимать решение.</span>
+    <span data-uz>Qaror qilishdan oldin har bir modelning afzallik va kamchiliklarini ko'ring.</span>
+    <span data-en>Look at the pros and cons of each model before making a decision.</span>
+  </p>
+
+  <div class="models">
+    <!-- SAAS -->
+    <div class="model-card saas recommended">
+      <div class="model-header">
+        <div class="badge">
+          <span data-ru>Рекомендуем</span>
+          <span data-uz>Tavsiya etiladi</span>
+          <span data-en>Recommended</span>
+        </div>
+        <div class="model-icon">☁️</div>
+        <h2>
+          <span data-ru>SaaS — Подписка</span>
+          <span data-uz>SaaS — Obuna</span>
+          <span data-en>SaaS — Subscription</span>
+        </h2>
+        <p>
+          <span data-ru>Вы управляете платформой. Бизнесы платят каждый месяц.</span>
+          <span data-uz>Siz platformani boshqarasiz. Bizneslar har oy to'laydi.</span>
+          <span data-en>You manage the platform. Businesses pay every month.</span>
+        </p>
+      </div>
+      <div class="model-body">
+        <div class="pros-cons">
+          <div class="pc-block pros">
+            <div class="pc-title">✓ <span data-ru>Плюсы</span><span data-uz>Afzalliklar</span><span data-en>Pros</span></div>
+            <ul>
+              <li data-ru>Доход каждый месяц</li>
+              <li data-uz>Har oy daromad</li>
+              <li data-en>Monthly recurring revenue</li>
+              <li data-ru>1 сервер — 100 клиентов</li>
+              <li data-uz>1 server — 100 mijoz</li>
+              <li data-en>1 server — 100 clients</li>
+              <li data-ru>Обновления для всех сразу</li>
+              <li data-uz>Barchaga bir vaqtda yangilanish</li>
+              <li data-en>Updates for everyone at once</li>
+              <li data-ru>Полный контроль над данными</li>
+              <li data-uz>Ma'lumotlar ustidan to'liq nazorat</li>
+              <li data-en>Full control over data</li>
+              <li data-ru>Архитектура уже готова!</li>
+              <li data-uz>Arxitektura tayyor!</li>
+              <li data-en>Architecture already built!</li>
+            </ul>
+          </div>
+          <div class="pc-block cons">
+            <div class="pc-title">✗ <span data-ru>Минусы</span><span data-uz>Kamchiliklar</span><span data-en>Cons</span></div>
+            <ul>
+              <li data-ru>Инфраструктура на вас</li>
+              <li data-uz>Infratuzilma sizda</li>
+              <li data-en>Infrastructure is on you</li>
+              <li data-ru>Клиент может уйти</li>
+              <li data-uz>Mijoz ketishi mumkin</li>
+              <li data-en>Client can churn</li>
+            </ul>
+          </div>
+        </div>
+        <div class="verdict good">
+          💚 <span data-ru>Идеально подходит для Leadgram — вы уже построили мультиарендность!</span>
+          <span data-uz>Leadgram uchun mukammal — siz allaqachon multi-tenantlik qurdingiz!</span>
+          <span data-en>Perfect fit for Leadgram — you already built multi-tenancy!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ONE-TIME -->
+    <div class="model-card onetime">
+      <div class="model-header">
+        <div class="badge warn">
+          <span data-ru>Рискованно</span>
+          <span data-uz>Xavfli</span>
+          <span data-en>Risky</span>
+        </div>
+        <div class="model-icon">💾</div>
+        <h2>
+          <span data-ru>Разовая продажа</span>
+          <span data-uz>Bir martalik sotish</span>
+          <span data-en>One-Time Sale</span>
+        </h2>
+        <p>
+          <span data-ru>Клиент покупает код и сам всё настраивает на своих серверах.</span>
+          <span data-uz>Mijoz kodni sotib oladi va o'zi o'z serverlarida sozlaydi.</span>
+          <span data-en>Client buys the code and sets everything up themselves.</span>
+        </p>
+      </div>
+      <div class="model-body">
+        <div class="pros-cons">
+          <div class="pc-block pros">
+            <div class="pc-title">✓ <span data-ru>Плюсы</span><span data-uz>Afzalliklar</span><span data-en>Pros</span></div>
+            <ul>
+              <li data-ru>Деньги сразу</li>
+              <li data-uz>Pul darhol</li>
+              <li data-en>Money upfront</li>
+              <li data-ru>Нет постоянного сопровождения</li>
+              <li data-uz>Doimiy xizmat ko'rsatish yo'q</li>
+              <li data-en>No ongoing maintenance needed</li>
+            </ul>
+          </div>
+          <div class="pc-block cons">
+            <div class="pc-title">✗ <span data-ru>Минусы</span><span data-uz>Kamchiliklar</span><span data-en>Cons</span></div>
+            <ul>
+              <li data-ru>Нужно отдать Supabase</li>
+              <li data-uz>Supabase berish kerak</li>
+              <li data-en>Must give away Supabase</li>
+              <li data-ru>20+ часов на настройку</li>
+              <li data-uz>Sozlash uchun 20+ soat</li>
+              <li data-en>20+ hours of setup per client</li>
+              <li data-ru>Владелец мойки не технарь</li>
+              <li data-uz>Moyxona egasi texnik emas</li>
+              <li data-en>Car wash owner is not technical</li>
+              <li data-ru>Нет дохода после продажи</li>
+              <li data-uz>Sotishdan keyin daromad yo'q</li>
+              <li data-en>Zero revenue after the sale</li>
+              <li data-ru>Каждый — разная версия</li>
+              <li data-uz>Har biri — boshqa versiya</li>
+              <li data-en>Every client runs a different version</li>
+            </ul>
+          </div>
+        </div>
+        <div class="verdict bad">
+          ❌ <span data-ru>$500 не покроет 20 часов вашей работы на настройку — вы в минусе.</span>
+          <span data-uz>$500 sozlash uchun 20 soatlik ishingizni qoplamayd — zarar ko'rasiz.</span>
+          <span data-en>$500 won't cover 20 hours of setup work — you're losing money.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="illustration-strip">
+  <div class="ill-inner">
+    <div class="ill-title">
+      <span data-ru>Как это выглядит на практике</span>
+      <span data-uz>Amalda qanday ko'rinadi</span>
+      <span data-en>How it looks in practice</span>
+    </div>
+    <div class="flow-compare">
+      <!-- SAAS FLOW -->
+      <div class="flow-side saas">
+        <h3>☁️ <span data-ru>Модель SaaS</span><span data-uz>SaaS modeli</span><span data-en>SaaS Model</span></h3>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-text">
+            <strong><span data-ru>Мойка пишет вам</span><span data-uz>Moyxona sizga yozadi</span><span data-en>Car wash contacts you</span></strong>
+            <span><span data-ru>«Хотим Leadgram»</span><span data-uz>«Leadgram xohlaymiz»</span><span data-en>"We want Leadgram"</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-text">
+            <strong><span data-ru>Вы добавляете бизнес</span><span data-uz>Siz biznes qo'shasiz</span><span data-en>You add the business</span></strong>
+            <span><span data-ru>1 строка в таблице businesses</span><span data-uz>businesses jadvaliga 1 qator</span><span data-en>1 row in businesses table</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-text">
+            <strong><span data-ru>Они начинают работать</span><span data-uz>Ular ishlay boshlaydi</span><span data-en>They start working</span></strong>
+            <span><span data-ru>Бот + панель + приложение готовы</span><span data-uz>Bot + panel + ilova tayyor</span><span data-en>Bot + panel + app ready</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-text">
+            <strong><span data-ru>Платёж каждый месяц</span><span data-uz>Har oy to'lov</span><span data-en>Payment every month</span></strong>
+            <span><span data-ru>Автоматически — Payme / Click</span><span data-uz>Avtomatik — Payme / Click</span><span data-en>Automatically — Payme / Click</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div class="flow-text">
+            <strong><span data-ru>Вы обновляете платформу</span><span data-uz>Siz platformani yangilaysiz</span><span data-en>You update the platform</span></strong>
+            <span><span data-ru>Все 10, 50, 100 мойок получают сразу</span><span data-uz>Barcha 10, 50, 100 moyxona darhol oladi</span><span data-en>All 10, 50, 100 car washes get it instantly</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-divider"></div>
+
+      <!-- ONE-TIME FLOW -->
+      <div class="flow-side onetime">
+        <h3>💾 <span data-ru>Разовая продажа</span><span data-uz>Bir martalik sotish</span><span data-en>One-Time Sale</span></h3>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div class="flow-text">
+            <strong><span data-ru>Мойка платит $500</span><span data-uz>Moyxona $500 to'laydi</span><span data-en>Car wash pays $500</span></strong>
+            <span><span data-ru>Вы отдаёте весь код</span><span data-uz>Siz barcha kodni berasiz</span><span data-en>You hand over all the code</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div class="flow-text">
+            <strong><span data-ru>Нужен Supabase аккаунт</span><span data-uz>Supabase akkaunt kerak</span><span data-en>They need a Supabase account</span></strong>
+            <span><span data-ru>Создать проект, выполнить SQL...</span><span data-uz>Loyiha yaratish, SQL ishlatish...</span><span data-en>Create project, run SQL migrations...</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div class="flow-text">
+            <strong><span data-ru>Нужен хостинг для бота</span><span data-uz>Bot uchun hosting kerak</span><span data-en>They need bot hosting</span></strong>
+            <span><span data-ru>VPS, env-переменные, Python...</span><span data-uz>VPS, env o'zgaruvchilar, Python...</span><span data-en>VPS, env variables, Python...</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div class="flow-text">
+            <strong><span data-ru>Звонят вам — «не работает»</span><span data-uz>Sizga qo'ng'iroq — «ishlamayapti»</span><span data-en>They call you — "it doesn't work"</span></strong>
+            <span><span data-ru>20 часов поддержки за $0</span><span data-uz>20 soat qo'llab-quvvatlash $0 ga</span><span data-en>20 hours of support for $0</span></span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div class="flow-text">
+            <strong><span data-ru>Обновление вышло — им не досталось</span><span data-uz>Yangilanish chiqdi — ularga tegmadi</span><span data-en>Update released — they don't get it</span></strong>
+            <span><span data-ru>Старая версия навсегда</span><span data-uz>Eski versiya abadiy</span><span data-en>Stuck on old version forever</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MATH -->
+<div class="math-section">
+  <div class="section-label">
+    <span data-ru>Считаем деньги</span>
+    <span data-uz>Pulni hisoblaymiz</span>
+    <span data-en>The Math</span>
+  </div>
+  <div class="section-title">
+    <span data-ru>10 клиентов — какая модель выгоднее?</span>
+    <span data-uz>10 ta mijoz — qaysi model foydali?</span>
+    <span data-en>10 clients — which model wins?</span>
+  </div>
+  <p class="section-sub" style="margin-bottom:28px">
+    <span data-ru>Сравним реальные числа за первый год работы.</span>
+    <span data-uz>Birinchi yil uchun haqiqiy raqamlarni solishtirамiz.</span>
+    <span data-en>Comparing real numbers for the first year of work.</span>
+  </p>
+
+  <div style="margin-bottom:12px;font-weight:700;font-size:14px;color:var(--blue)">
+    ☁️ <span data-ru>SaaS: $50/мес × 10 клиентов</span>
+    <span data-uz>SaaS: $50/oy × 10 ta mijoz</span>
+    <span data-en>SaaS: $50/mo × 10 clients</span>
+  </div>
+  <div class="math-cards" style="margin-bottom:36px">
+    <div class="math-card blue">
+      <div class="math-num">$500</div>
+      <div class="math-label"><span data-ru>в месяц</span><span data-uz>oyiga</span><span data-en>per month</span></div>
+      <div class="math-detail"><span data-ru>10 мойок × $50</span><span data-uz>10 ta moyxona × $50</span><span data-en>10 car washes × $50</span></div>
+    </div>
+    <div class="math-card green">
+      <div class="math-num">$6,000</div>
+      <div class="math-label"><span data-ru>за год</span><span data-uz>bir yilda</span><span data-en>per year</span></div>
+      <div class="math-detail"><span data-ru>$500 × 12 месяцев</span><span data-uz>$500 × 12 oy</span><span data-en>$500 × 12 months</span></div>
+    </div>
+    <div class="math-card green">
+      <div class="math-num">$30,000</div>
+      <div class="math-label"><span data-ru>за 5 лет</span><span data-uz>5 yilda</span><span data-en>over 5 years</span></div>
+      <div class="math-detail"><span data-ru>Растёт вместе с числом клиентов</span><span data-uz>Mijozlar soni bilan o'sadi</span><span data-en>Grows as you add more clients</span></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:12px;font-weight:700;font-size:14px;color:var(--amber)">
+    💾 <span data-ru>Разовая продажа: $500 × 10 клиентов</span>
+    <span data-uz>Bir martalik sotish: $500 × 10 ta mijoz</span>
+    <span data-en>One-Time: $500 × 10 clients</span>
+  </div>
+  <div class="math-cards">
+    <div class="math-card blue">
+      <div class="math-num">$5,000</div>
+      <div class="math-label"><span data-ru>продажи итого</span><span data-uz>jami sotish</span><span data-en>total sales</span></div>
+      <div class="math-detail"><span data-ru>10 × $500 — всё</span><span data-uz>10 × $500 — hammasi</span><span data-en>10 × $500 — that's it</span></div>
+    </div>
+    <div class="math-card red">
+      <div class="math-num">−$2,000</div>
+      <div class="math-label"><span data-ru>потери на поддержку</span><span data-uz>qo'llab-quvvatlash zarari</span><span data-en>support cost lost</span></div>
+      <div class="math-detail"><span data-ru>~20 часов × $10/ч × 10 клиентов</span><span data-uz>~20 soat × $10/soat × 10 mijoz</span><span data-en>~20 hrs × $10/hr × 10 clients</span></div>
+    </div>
+    <div class="math-card red">
+      <div class="math-num">$0</div>
+      <div class="math-label"><span data-ru>через год</span><span data-uz>bir yildan keyin</span><span data-en>after year 1</span></div>
+      <div class="math-detail"><span data-ru>Нет обновлений → нет причины платить</span><span data-uz>Yangilanish yo'q → to'lash sababi yo'q</span><span data-en>No updates → no reason to pay more</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING TIERS -->
+<div class="pricing-section">
+  <div class="pricing-inner">
+    <div class="section-label">
+      <span data-ru>Рекомендуемые цены</span>
+      <span data-uz>Tavsiya etilgan narxlar</span>
+      <span data-en>Recommended Pricing</span>
+    </div>
+    <div class="section-title">
+      <span data-ru>Как правильно упаковать предложение</span>
+      <span data-uz>Taklifni to'g'ri qanday tayyorlash kerak</span>
+      <span data-en>How to package your offer</span>
+    </div>
+    <p class="section-sub" style="margin-bottom:40px">
+      <span data-ru>Три уровня — для разных типов клиентов.</span>
+      <span data-uz>Uch daraja — turli turdagi mijozlar uchun.</span>
+      <span data-en>Three tiers — for different types of clients.</span>
+    </p>
+    <div class="tiers">
+      <!-- MONTHLY -->
+      <div class="tier">
+        <div class="tier-name"><span data-ru>Ежемесячно</span><span data-uz>Oylik</span><span data-en>Monthly</span></div>
+        <div class="tier-price"><sup>$</sup>40–60<span>/mo</span></div>
+        <div class="tier-desc">
+          <span data-ru>Стандартный план для большинства мойок</span>
+          <span data-uz>Ko'pchilik moyxonalar uchun standart reja</span>
+          <span data-en>Standard plan for most car washes</span>
+        </div>
+        <ul class="tier-features">
+          <li><span data-ru>Бот для клиентов</span><span data-uz>Mijozlar uchun bot</span><span data-en>Customer-facing bot</span></li>
+          <li><span data-ru>Панель для владельца</span><span data-uz>Egasi uchun panel</span><span data-en>Owner panel</span></li>
+          <li><span data-ru>Приложение для мойщиков</span><span data-uz>Yuvuvchilar uchun ilova</span><span data-en>Worker app</span></li>
+          <li><span data-ru>Обновления в реальном времени</span><span data-uz>Real vaqt yangilanishlari</span><span data-en>Real-time updates</span></li>
+          <li><span data-ru>Техподдержка включена</span><span data-uz>Texnik yordam kiritilgan</span><span data-en>Tech support included</span></li>
+        </ul>
+      </div>
+
+      <!-- ANNUAL -->
+      <div class="tier highlight">
+        <div class="tier-badge"><span data-ru>Лучший выбор</span><span data-uz>Eng yaxshi tanlov</span><span data-en>Best value</span></div>
+        <div class="tier-name"><span data-ru>Годовой</span><span data-uz>Yillik</span><span data-en>Annual</span></div>
+        <div class="tier-price"><sup>$</sup>400–500<span>/yr</span></div>
+        <div class="tier-desc">
+          <span data-ru>~20% скидка — клиент платит меньше, вы получаете сразу</span>
+          <span data-uz>~20% chegirma — mijoz kamroq to'laydi, siz darhol olasiz</span>
+          <span data-en>~20% discount — client pays less, you collect upfront</span>
+        </div>
+        <ul class="tier-features">
+          <li><span data-ru>Всё из месячного плана</span><span data-uz>Oylik rejadagi hammasi</span><span data-en>Everything in monthly</span></li>
+          <li><span data-ru>Настройка за первый звонок</span><span data-uz>Birinchi qo'ng'iroqda sozlash</span><span data-en>Onboarding call included</span></li>
+          <li><span data-ru>Приоритетная поддержка</span><span data-uz>Ustuvor qo'llab-quvvatlash</span><span data-en>Priority support</span></li>
+          <li><span data-ru>Кастомизация имени бота</span><span data-uz>Bot nomini sozlash</span><span data-en>Bot name customization</span></li>
+        </ul>
+      </div>
+
+      <!-- WHITE LABEL -->
+      <div class="tier">
+        <div class="tier-name"><span data-ru>Полная установка</span><span data-uz>To'liq o'rnatish</span><span data-en>White Label</span></div>
+        <div class="tier-price"><sup>$</sup>2,000+<span> once</span></div>
+        <div class="tier-desc">
+          <span data-ru>Для крупных сетей (5+ мойок) которые хотят владеть платформой</span>
+          <span data-uz>O'z platformasiga ega bo'lmoqchi bo'lgan yirik tarmoqlar uchun (5+ moyxona)</span>
+          <span data-en>For large chains (5+ locations) who want to own the platform</span>
+        </div>
+        <ul class="tier-features">
+          <li><span data-ru>Собственный Supabase проект</span><span data-uz>O'z Supabase loyihasi</span><span data-en>Their own Supabase project</span></li>
+          <li><span data-ru>Вы настраиваете всё сами</span><span data-uz>Siz hamma narsani o'zingiz sozlaysiz</span><span data-en>You do the full setup</span></li>
+          <li><span data-ru>3 месяца поддержки</span><span data-uz>3 oy qo'llab-quvvatlash</span><span data-en>3 months of support</span></li>
+          <li><span data-ru>После — они самостоятельны</span><span data-uz>Keyin — mustaqil</span><span data-en>After that — they're on their own</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DECISION -->
+<div class="decision-section">
+  <div class="section-label">
+    <span data-ru>Итог</span>
+    <span data-uz>Xulosa</span>
+    <span data-en>Bottom Line</span>
+  </div>
+  <div class="decision-box">
+    <div class="decision-left">
+      <div class="big-q">🤔</div>
+      <h2>
+        <span data-ru>«А давать ли им Supabase?»</span>
+        <span data-uz>«Ularga Supabase berishim kerakmi?»</span>
+        <span data-en>"Should I give them Supabase?"</span>
+      </h2>
+      <p>
+        <span data-ru>Этот вопрос показывает, что вы думаете в правильном направлении — данные это ваш актив.</span>
+        <span data-uz>Bu savol siz to'g'ri yo'nalishda fikr yuritayotganingizni ko'rsatadi — ma'lumotlar sizning aktivingiz.</span>
+        <span data-en>This question shows you're thinking in the right direction — data is your asset.</span>
+      </p>
+    </div>
+    <div class="decision-right">
+      <div class="answer-block">
+        <div class="a-label">✅ <span data-ru>Правильный ответ (SaaS)</span><span data-uz>To'g'ri javob (SaaS)</span><span data-en>Right Answer (SaaS)</span></div>
+        <p>
+          <span data-ru><b>Нет.</b> Суpabase остаётся у вас. Клиент просто использует платформу — как Netflix не отдаёт вам свои серверы.</span>
+          <span data-uz><b>Yo'q.</b> Supabase sizda qoladi. Mijoz shunchaki platformadan foydalanadi — xuddi Netflix serverlarini berib yubormaydi.</span>
+          <span data-en><b>No.</b> Supabase stays with you. Clients just use the platform — like Netflix doesn't give you their servers.</span>
+        </p>
+      </div>
+      <div class="warning-block">
+        <div class="a-label">⚠️ <span data-ru>Исключение (White Label)</span><span data-uz>Istisno (White Label)</span><span data-en>Exception (White Label)</span></div>
+        <p>
+          <span data-ru>Только для крупных сетей за $2000+: <b>вы настраиваете</b> им отдельный Supabase, берёте деньги за работу, и потом они самостоятельны.</span>
+          <span data-uz>Faqat $2000+ uchun yirik tarmoqlar: <b>siz</b> ularga alohida Supabase sozlaysiz, ish uchun pul olasiz, keyin ular mustaqil.</span>
+          <span data-en>Only for large chains at $2000+: <b>you</b> set up a separate Supabase for them, charge for the work, then they're independent.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="table-section">
+  <div class="section-label" style="margin-bottom:16px">
+    <span data-ru>Сравнительная таблица</span>
+    <span data-uz>Qiyosiy jadval</span>
+    <span data-en>Comparison Table</span>
+  </div>
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th><span data-ru>Критерий</span><span data-uz>Mezon</span><span data-en>Criteria</span></th>
+        <th>☁️ SaaS</th>
+        <th>💾 <span data-ru>Разовая</span><span data-uz>Bir martalik</span><span data-en>One-Time</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span data-ru>Регулярный доход</span><span data-uz>Doimiy daromad</span><span data-en>Recurring revenue</span></td>
+        <td><span class="tag g">✓ <span data-ru>Да</span><span data-uz>Ha</span><span data-en>Yes</span></span></td>
+        <td><span class="tag r">✗ <span data-ru>Нет</span><span data-uz>Yo'q</span><span data-en>No</span></span></td>
+      </tr>
+      <tr>
+        <td><span data-ru>Нужны технические знания у клиента</span><span data-uz>Mijozda texnik bilim kerakmi</span><span data-en>Client needs technical knowledge</span></td>
+        <td><span class="tag g">✗ <span data-ru>Нет</span><span data-uz>Yo'q</span><span data-en>No</span></span></td>
+        <td><span class="tag r">✓ <span data-ru>Да (много)</span><span data-uz>Ha (ko'p)</span><span data-en>Yes (a lot)</span></span></td>
+      </tr>
+      <tr>
+        <td><span data-ru>Подходит для архитектуры</span><span data-uz>Arxitekturaga mos keladi</span><span data-en>Fits current architecture</span></td>
+        <td><span class="tag g">✓ <span data-ru>Идеально</span><span data-uz>Mukammal</span><span data-en>Perfect</span></span></td>
+        <td><span class="tag r">✗ <span data-ru>Нет</span><span data-uz>Yo'q</span><span data-en>No</span></span></td>
+      </tr>
+      <tr>
+        <td><span data-ru>Масштабируемость</span><span data-uz>Kengayish imkoniyati</span><span data-en>Scalability</span></td>
+        <td><span class="tag g">✓ <span data-ru>+1 строка в БД</span><span data-uz>+1 qator DBda</span><span data-en>+1 row in DB</span></span></td>
+        <td><span class="tag r">✗ <span data-ru>+20 часов работы</span><span data-uz>+20 soat ish</span><span data-en>+20 hrs of work</span></span></td>
+      </tr>
+      <tr>
+        <td><span data-ru>Обновления</span><span data-uz>Yangilanishlar</span><span data-en>Updates</span></td>
+        <td><span class="tag g">✓ <span data-ru>Все сразу</span><span data-uz>Hammasi bir vaqtda</span><span data-en>Everyone at once</span></span></td>
+        <td><span class="tag r">✗ <span data-ru>Каждый сам</span><span data-uz>Har biri o'zi</span><span data-en>Each client manually</span></span></td>
+      </tr>
+      <tr>
+        <td><span data-ru>Доход за 1 год (10 клиентов)</span><span data-uz>1 yil uchun daromad (10 mijoz)</span><span data-en>Revenue year 1 (10 clients)</span></td>
+        <td><span class="tag b">$6,000</span></td>
+        <td><span class="tag a">$3,000*</span></td>
+      </tr>
+      <tr>
+        <td><span data-ru>Доход за 5 лет (10 клиентов)</span><span data-uz>5 yil uchun daromad (10 mijoz)</span><span data-en>Revenue year 5 (10 clients)</span></td>
+        <td><span class="tag g">$30,000+</span></td>
+        <td><span class="tag r">$0 <span style="font-weight:400;font-size:11px">(<span data-ru>деньги уже потрачены</span><span data-uz>pul allaqachon sarflangan</span><span data-en>already spent</span>)</span></span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px">* <span data-ru>$5000 продаж минус ~$2000 неоплачиваемой поддержки</span><span data-uz>$5000 sotish minus ~$2000 to'lanmagan qo'llab-quvvatlash</span><span data-en>$5000 sales minus ~$2000 unpaid support time</span></p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>LEADGRAM</strong> &nbsp;·&nbsp;
+  <span data-ru>Руководство по монетизации</span>
+  <span data-uz>Monetizatsiya qo'llanmasi</span>
+  <span data-en>Monetization Guide</span>
+  &nbsp;·&nbsp; 2025
+</footer>
+
+<script>
+  function setLang(l) {
+    document.body.classList.toggle('uz', l === 'uz');
+    document.getElementById('bru').classList.toggle('on', l === 'ru');
+    document.getElementById('buz').classList.toggle('on', l === 'uz');
+    document.getElementById('ben').classList.toggle('on', l === 'en');
+    document.documentElement.lang = l;
+    // Handle data-en visibility
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.style.display = (l === 'en') ? 'inline' : '';
+    });
+    if (l === 'en') {
+      document.querySelectorAll('[data-ru]').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('[data-uz]').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('[data-en]').forEach(el => el.style.display = 'inline');
+    } else {
+      document.querySelectorAll('[data-en]').forEach(el => el.style.display = 'none');
+      // reset CSS handles ru/uz
+      if (l === 'ru') {
+        document.querySelectorAll('[data-ru]').forEach(el => el.style.display = '');
+        document.querySelectorAll('[data-uz]').forEach(el => el.style.display = '');
+      }
+    }
+  }
+  // Hide EN by default
+  document.querySelectorAll('[data-en]').forEach(el => el.style.display = 'none');
+</script>
+</body>
+</html>
